@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Flash Code Reader</title>
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Flash Code Reader</h1>
+    <label class="field">
+      <span>Vehicle</span>
+      <select id="make"></select>
+    </label>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="mode-switch">
+        <label><input type="radio" name="mode" id="mode-camera" value="camera" checked /> Camera</label>
+        <label><input type="radio" name="mode" id="mode-tap" value="tap" /> Manual tap</label>
+      </div>
+
+      <!-- Camera input -->
+      <div id="cam-panel">
+        <div class="stage">
+          <video id="video" playsinline muted></video>
+          <div id="roi" title="Drag to aim at the warning light"></div>
+        </div>
+
+        <div class="controls">
+          <button id="start" class="primary">Start camera</button>
+          <button id="stop" disabled>Stop</button>
+          <button id="recalibrate" disabled>Recalibrate</button>
+          <label class="field inline">
+            <span>ROI size</span>
+            <input type="range" id="size" min="8" max="60" value="30" />
+          </label>
+        </div>
+
+        <div class="meter" id="meter">
+          <div class="meter-fill" id="meter-fill"></div>
+          <div class="meter-mark" id="meter-mark"></div>
+          <span class="badge off" id="state">OFF</span>
+        </div>
+        <p class="debug" id="debug">Aim the box at the blinking light and press Start.</p>
+      </div>
+
+      <!-- Manual tap input -->
+      <div id="tap-panel" hidden>
+        <button id="tap" class="tap">Hold while light is ON</button>
+        <p class="hint">Press &amp; hold the moment the light comes on, release when it goes off. Long press = tens digit, short press = units digit.</p>
+      </div>
+    </section>
+
+    <section class="panel results">
+      <div class="status-row">
+        <strong>Status:</strong> <span id="status">Idle</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tab-results" data-view="results">Results</button>
+        <button class="tab" id="tab-detailed" data-view="detailed">Detailed</button>
+      </div>
+
+      <div id="view-results">
+        <ul id="codes"><li class="empty">No codes detected yet.</li></ul>
+      </div>
+
+      <div id="view-detailed" hidden>
+        <div class="detailed-toolbar">
+          <button id="copy-log" class="ghost">Copy log</button>
+          <span id="log-summary" class="muted">No events yet.</span>
+        </div>
+        <pre id="log" class="log">Every ON/OFF interval is timed here while listening, until you press “Clear results”.</pre>
+      </div>
+
+      <button id="clear" class="ghost">Clear results</button>
+      <p class="howto" id="howto"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>No accounts, nothing uploaded — everything runs on your device. Camera needs <code>https://</code> or <code>localhost</code>.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Flash code reader">
+  <!-- viewfinder bump -->
+  <path d="M196 172 L214 130 Q218 122 228 122 L298 122 Q308 122 312 130 L330 172 Z" fill="#455160"/>
+  <!-- camera body -->
+  <rect x="72" y="168" width="368" height="232" rx="44" fill="#455160"/>
+  <!-- lightning bolt -->
+  <g transform="translate(148,176) scale(9)">
+    <path d="M7 2v11h3v9l7-12h-4l4-8z" fill="#f5c84b"/>
+  </g>
+</svg>
